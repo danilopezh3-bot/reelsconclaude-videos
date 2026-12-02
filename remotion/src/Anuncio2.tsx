@@ -249,7 +249,7 @@ const Morph: React.FC = () => {
   const stages = [<Vid src='reel2.mp4' from={60} at={0} />, <Counter t={t} />, <Cover t={t} rows={[[T.instalar, 'Qué instalar'], [T.pedir, 'Tu primer vídeo'], [T.prompts, 'Mis prompts']]} />, <Nots t={t} />, <LinkPill />];
   return (
     <div style={{position: 'absolute', left: m.cx - m.w / 2, top: m.cy - m.h / 2, width: m.w, height: m.h, borderRadius: m.r, background: m.color,
-      overflow: 'hidden', boxShadow: '0 40px 80px -30px rgba(18,20,60,.35)', transform: m.i === 0 ? `perspective(1400px) rotateY(${(1 - easeOut(Math.min(1, t / 0.9))) * 70}deg)` : undefined}}>
+      overflow: 'hidden', boxShadow: '0 40px 80px -30px rgba(18,20,60,.35)', transform: m.i === 0 ? `scale(${0.6 + 0.4 * back(easeOut(Math.min(1, t / 0.7)))}) rotate(${(1 - easeOut(Math.min(1, t / 0.7))) * -8}deg)` : undefined}}>
       {stages.map((el, i) => <div key={i} style={{position: 'absolute', inset: 0, opacity: stageVis(t, i)}}>{el}</div>)}
     </div>
   );
