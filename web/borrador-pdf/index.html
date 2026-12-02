@@ -40,13 +40,13 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 html,body{overflow-x:clip}
-body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;position:relative;background:var(--night);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 img,video{max-width:100%;display:block}
 ::selection{background:var(--pink);color:#fff}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:12px}
-.wrap{max-width:1140px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+.wrap{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
 [data-speed]{will-change:transform}
 
 /* ---------- manchas de color (con parallax) ---------- */
@@ -104,7 +104,7 @@ img,video{max-width:100%;display:block}
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(8px,3vw,40px) clamp(56px,8vw,96px)}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.7rem,7.2vw,5.2rem);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
 .grad{background:linear-gradient(95deg,var(--yellow) 10%,var(--pink) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-right:.04em}
-.hero .lead{margin-top:22px;font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink-2);max-width:34em}
+.hero .lead{margin-top:1.6rem;font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink-2);max-width:34em}
 .hero .lead b{color:var(--ink);font-weight:600}
 .buy{margin-top:30px;display:grid;justify-items:start;gap:12px}
 .price{display:flex;align-items:baseline;gap:10px}
@@ -115,7 +115,7 @@ img,video{max-width:100%;display:block}
 
 /* ---------- móvil con reels ---------- */
 .stage{position:relative;display:grid;justify-items:center;gap:18px}
-.phone{position:relative;width:min(320px,74vw);aspect-ratio:9/19.5;border-radius:46px;padding:12px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid var(--edge-2);
+.phone{position:relative;width:min(20rem,74vw);aspect-ratio:9/19.5;border-radius:46px;padding:12px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid var(--edge-2);
   box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4) inset;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#000}
 .notch{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);width:34%;height:24px;border-radius:999px;background:#000}
@@ -138,7 +138,7 @@ img,video{max-width:100%;display:block}
 .stage .scribble svg{transform:scaleX(-1)}
 
 /* cinta de temas */
-.topics{overflow:hidden;padding-block:14px;border-block:1px solid var(--edge);background:rgba(255,255,255,.03);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.topics{position:relative;z-index:1;overflow:hidden;padding-block:14px;border-block:1px solid var(--edge);background:rgba(255,255,255,.03);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .topics .t{display:flex;width:max-content;gap:0;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--ink-2)}
 .topics .t span{display:inline-flex;align-items:center;gap:22px;padding-inline:22px}
 .topics .t span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
@@ -191,7 +191,7 @@ section{padding-block:clamp(64px,10vw,120px)}
 
 /* dentro del PDF */
 .inside{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,72px);align-items:center}
-.pages{position:relative;height:clamp(420px,52vw,560px)}
+.pages{position:relative;height:clamp(420px,40vw,35rem)}
 .page{position:absolute;width:min(300px,62%);aspect-ratio:1/1.414;border-radius:14px;background:#F6F4EE;color:#1A1B2E;padding:22px 20px;box-shadow:0 40px 70px -30px rgba(0,0,0,.8);display:grid;align-content:start;gap:10px;font-family:var(--body)}
 .page .pn{font-size:.62rem;font-weight:700;letter-spacing:.08em;color:#8A8EB3;text-transform:uppercase}
 .page h4{margin:0;font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.1;letter-spacing:-.01em}
@@ -287,15 +287,38 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
   .prompt{grid-template-columns:1fr}
   .letter .card{rotate:-.6deg}
 }
+
+/* piezas decorativas a distintas profundidades (parallax) */
+.deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.deco .dw{position:absolute}
+.ring{display:block;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.12),rgba(255,255,255,.02) 60%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.spark{display:block;width:22px;height:22px;color:var(--yellow)}
+.spark.pink{color:var(--pink)}
+.pill{display:block;width:120px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(90deg,rgba(255,95,162,.25),rgba(42,68,245,.25));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (min-width:1500px){html{font-size:18px}.wrap{max-width:1320px}}
+@media (min-width:1800px){html{font-size:20px}.wrap{max-width:1480px}}
+@media (min-width:2300px){html{font-size:23px}.wrap{max-width:1700px}}
 </style>
 </head>
 <body>
 <div class="blobs" aria-hidden="true">
-  <div data-speed="-0.12"><i class="b1"></i></div>
-  <div data-speed="-0.28"><i class="b2"></i><i class="b4"></i></div>
-  <div data-speed="-0.45"><i class="b3"></i></div>
+  <div data-speed="-0.2"><i class="b1"></i></div>
+  <div data-speed="-0.45"><i class="b2"></i><i class="b4"></i></div>
+  <div data-speed="-0.7"><i class="b3"></i></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
+<div class="deco" aria-hidden="true">
+  <span class="dw" style="top:3%;left:44%"><i class="ring" data-speed="0.5" style="width:90px;height:90px"></i></span>
+  <span class="dw" style="top:9%;left:4%"><svg class="spark" data-speed="0.8" viewBox="0 0 24 24"><path d="M12 1c.6 5.6 2.4 7.6 11 11-8.6 3.4-10.4 5.4-11 11-.6-5.6-2.4-7.6-11-11 8.6-3.4 10.4-5.4 11-11z" fill="currentColor"/></svg></span>
+  <span class="dw" style="top:17%;right:6%"><i class="ring" data-speed="0.35" style="width:150px;height:150px"></i></span>
+  <span class="dw" style="top:24%;left:-30px"><i class="pill" data-speed="0.6"></i></span>
+  <span class="dw" style="top:33%;right:12%"><svg class="spark pink" data-speed="0.55" viewBox="0 0 24 24"><path d="M12 1c.6 5.6 2.4 7.6 11 11-8.6 3.4-10.4 5.4-11 11-.6-5.6-2.4-7.6-11-11 8.6-3.4 10.4-5.4 11-11z" fill="currentColor"/></svg></span>
+  <span class="dw" style="top:44%;left:7%"><i class="ring" data-speed="0.45" style="width:110px;height:110px"></i></span>
+  <span class="dw" style="top:55%;right:-20px"><i class="pill" data-speed="0.5"></i></span>
+  <span class="dw" style="top:63%;left:40%"><svg class="spark" data-speed="0.7" viewBox="0 0 24 24"><path d="M12 1c.6 5.6 2.4 7.6 11 11-8.6 3.4-10.4 5.4-11 11-.6-5.6-2.4-7.6-11-11 8.6-3.4 10.4-5.4 11-11z" fill="currentColor"/></svg></span>
+  <span class="dw" style="top:74%;right:8%"><i class="ring" data-speed="0.4" style="width:130px;height:130px"></i></span>
+  <span class="dw" style="top:86%;left:5%"><svg class="spark pink" data-speed="0.6" viewBox="0 0 24 24"><path d="M12 1c.6 5.6 2.4 7.6 11 11-8.6 3.4-10.4 5.4-11 11-.6-5.6-2.4-7.6-11-11 8.6-3.4 10.4-5.4 11-11z" fill="currentColor"/></svg></span>
+</div>
 
 <div class="wrap">
   <header class="top">
@@ -310,7 +333,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
 
   <main>
     <section class="hero">
-      <div data-speed="0.06">
+      <div data-speed="0.22" class="hero-copy">
         <h1 class="rv">Haz reels animados con <span class="under"><span class="grad">una sola frase.</span><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 6, 120 4, 180 9 S 270 15, 297 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
         <p class="lead rv" style="--d:.08s">Una guía en PDF que te explica paso a paso cómo hacerlo con <b>Claude</b> en tu computadora. La IA hace el reel entero: guion, voz, animación, sonido y portada. <b>Tú solo apruebas el guion.</b></p>
         <div class="buy rv" style="--d:.16s">
@@ -321,7 +344,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
       </div>
 
       <div class="stage rv" style="--d:.2s">
-        <div class="phone" data-speed="-0.05">
+        <div class="phone" data-speed="-0.1">
           <div class="screen">
             <span class="notch" aria-hidden="true"></span>
             <div class="track" id="track" aria-label="Reels de ejemplo" tabindex="0">
@@ -331,9 +354,9 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
             </div>
           </div>
         </div>
-        <span class="float glass f1" data-speed="0.18" aria-hidden="true"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Guion</span>
-        <span class="float glass f2" data-speed="0.3" aria-hidden="true"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Voz y sonido</span>
-        <span class="float glass f3" data-speed="0.12" aria-hidden="true"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Animación y portada</span>
+        <span class="float glass f1" data-speed="0.45" aria-hidden="true"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Guion</span>
+        <span class="float glass f2" data-speed="0.7" aria-hidden="true"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Voz y sonido</span>
+        <span class="float glass f3" data-speed="0.3" aria-hidden="true"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Animación y portada</span>
         <div class="scribble" aria-hidden="true"><span class="hand">esto lo hizo<br>la IA</span><svg viewBox="0 0 70 60" aria-hidden="true"><path d="M6 8 C 30 6, 52 18, 56 46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M46 38 L 56 48 L 63 35" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="dots glass" role="group" aria-label="Elegir reel de ejemplo">
           <button type="button" aria-label="Reel 1" aria-current="true"><i></i></button>
@@ -351,7 +374,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
   <main>
     <section aria-labelledby="h-yo">
       <div class="letter">
-        <div class="card glass rv" data-speed="0.05">
+        <div class="card glass rv" data-speed="0.08">
           <span class="tape" aria-hidden="true"></span>
           <h2 class="sec-title" id="h-yo" style="font-size:clamp(1.8rem,3.6vw,2.5rem)">Hola, soy el de @telocuento_con_ia.</h2>
           <p style="margin-top:16px">Hago reels animados que explican cosas, <b>sin salir en cámara</b>. Los hace la IA: yo escribo el tema y apruebo el guion.</p>
@@ -359,9 +382,9 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
           <div class="sign"><span class="hand">— el de @telocuento_con_ia</span></div>
         </div>
         <div class="views">
-          <div class="view glass rv" data-speed="-0.04"><b>1,4 M</b><span>reproducciones<br>en un reel</span></div>
-          <div class="view glass rv" style="--d:.08s" data-speed="-0.08"><b>768 K</b><span>en otro</span></div>
-          <div class="view glass rv" style="--d:.16s" data-speed="-0.12"><b>271 K</b><span>y en otro</span></div>
+          <div class="view glass rv" data-speed="-0.06"><b>1,4 M</b><span>reproducciones<br>en un reel</span></div>
+          <div class="view glass rv" style="--d:.08s" data-speed="-0.14"><b>768 K</b><span>en otro</span></div>
+          <div class="view glass rv" style="--d:.16s" data-speed="-0.22"><b>271 K</b><span>y en otro</span></div>
           <p class="hand rv" style="--d:.24s">los 3 del móvil de arriba ↑</p>
         </div>
       </div>
@@ -384,9 +407,9 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
     <section id="dentro" aria-labelledby="h-inc">
       <div class="inside">
         <div class="pages" aria-hidden="true">
-          <div class="page p1" data-speed="0.1"><span class="pn">Capítulo 1</span><h4>Instalación desde cero</h4><div class="os"><span>Windows</span><span>Mac</span></div><i class="l" style="width:90%"></i><i class="l" style="width:76%"></i><i class="l" style="width:84%"></i><i class="l" style="width:60%"></i></div>
-          <div class="page p2" data-speed="0.04"><span class="pn">Capítulo 2</span><h4>Tu primer vídeo</h4><i class="l" style="width:88%"></i><i class="l" style="width:70%"></i><span class="ok"><i></i>Aprobar el guion</span><i class="l" style="width:82%"></i><i class="l" style="width:64%"></i></div>
-          <div class="page p3" data-speed="-0.06"><span class="pn">Capítulo 3</span><h4>Prompts listos</h4><span class="box">Hazme un vídeo sobre…</span><i class="l" style="width:80%"></i><span class="box">Hazme un vídeo sobre…</span><i class="l" style="width:66%"></i></div>
+          <div class="page p1" data-speed="0.25"><span class="pn">Capítulo 1</span><h4>Instalación desde cero</h4><div class="os"><span>Windows</span><span>Mac</span></div><i class="l" style="width:90%"></i><i class="l" style="width:76%"></i><i class="l" style="width:84%"></i><i class="l" style="width:60%"></i></div>
+          <div class="page p2" data-speed="0.08"><span class="pn">Capítulo 2</span><h4>Tu primer vídeo</h4><i class="l" style="width:88%"></i><i class="l" style="width:70%"></i><span class="ok"><i></i>Aprobar el guion</span><i class="l" style="width:82%"></i><i class="l" style="width:64%"></i></div>
+          <div class="page p3" data-speed="-0.18"><span class="pn">Capítulo 3</span><h4>Prompts listos</h4><span class="box">Hazme un vídeo sobre…</span><i class="l" style="width:80%"></i><span class="box">Hazme un vídeo sobre…</span><i class="l" style="width:66%"></i></div>
           <div class="scribble"><span class="hand pink">sin tecnicismos</span></div>
         </div>
         <div>
@@ -526,7 +549,10 @@ document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classLis
 // parallax: cada capa se mueve a su velocidad según el scroll
 // en el móvil, solo el fondo y el móvil de los reels tienen parallax (así nada se monta encima)
 const small = matchMedia("(max-width:760px)").matches;
-const layers = calm ? [] : [...document.querySelectorAll("[data-speed]")].filter(el => !small || el.closest(".blobs,.stage")).map(el => ({el, s: +el.dataset.speed, fixed: !!el.closest(".blobs")}));
+const layers = calm ? [] : [...document.querySelectorAll("[data-speed]")].filter(el => !small || !el.closest(".letter")).map(el => ({el, s: +el.dataset.speed, fixed: !!el.closest(".blobs")}));
+// lo que ya se ve al cargar empieza en su sitio; lo de más abajo, cuando llega al centro de la pantalla
+layers.forEach(L => { if (L.fixed) return; const r = L.el.parentElement.getBoundingClientRect(), c = r.top + r.height / 2 + scrollY;
+  L.base = c < innerHeight ? c - scrollY - innerHeight / 2 : 0; });
 let ticking = false;
 function parallax(){
   ticking = false;
@@ -535,7 +561,7 @@ function parallax(){
     if (L.fixed){ L.el.style.transform = `translate3d(0,${(y * L.s).toFixed(1)}px,0)`; continue; }
     const r = L.el.parentElement.getBoundingClientRect();
     if (r.bottom < -200 || r.top > vh + 200) continue;
-    const off = (r.top + r.height / 2 - vh / 2) * L.s;
+    const off = (r.top + r.height / 2 - vh / 2 - L.base) * L.s * (small ? .6 : 1);
     L.el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
   }
 }
