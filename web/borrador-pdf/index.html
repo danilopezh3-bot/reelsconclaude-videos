@@ -333,7 +333,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
 
   <main>
     <section class="hero">
-      <div data-speed="0.22" class="hero-copy">
+      <div data-speed="0.12" class="hero-copy">
         <h1 class="rv">Haz reels animados con <span class="under"><span class="grad">una sola frase.</span><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 6, 120 4, 180 9 S 270 15, 297 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
         <p class="lead rv" style="--d:.08s">Una guía en PDF que te explica paso a paso cómo hacerlo con <b>Claude</b> en tu computadora. La IA hace el reel entero: guion, voz, animación, sonido y portada. <b>Tú solo apruebas el guion.</b></p>
         <div class="buy rv" style="--d:.16s">
@@ -344,7 +344,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
       </div>
 
       <div class="stage rv" style="--d:.2s">
-        <div class="phone" data-speed="-0.1">
+        <div class="phone" data-speed="-0.06">
           <div class="screen">
             <span class="notch" aria-hidden="true"></span>
             <div class="track" id="track" aria-label="Reels de ejemplo" tabindex="0">
@@ -407,9 +407,9 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
     <section id="dentro" aria-labelledby="h-inc">
       <div class="inside">
         <div class="pages" aria-hidden="true">
-          <div class="page p1" data-speed="0.25"><span class="pn">Capítulo 1</span><h4>Instalación desde cero</h4><div class="os"><span>Windows</span><span>Mac</span></div><i class="l" style="width:90%"></i><i class="l" style="width:76%"></i><i class="l" style="width:84%"></i><i class="l" style="width:60%"></i></div>
+          <div class="page p1" data-speed="0.14"><span class="pn">Capítulo 1</span><h4>Instalación desde cero</h4><div class="os"><span>Windows</span><span>Mac</span></div><i class="l" style="width:90%"></i><i class="l" style="width:76%"></i><i class="l" style="width:84%"></i><i class="l" style="width:60%"></i></div>
           <div class="page p2" data-speed="0.08"><span class="pn">Capítulo 2</span><h4>Tu primer vídeo</h4><i class="l" style="width:88%"></i><i class="l" style="width:70%"></i><span class="ok"><i></i>Aprobar el guion</span><i class="l" style="width:82%"></i><i class="l" style="width:64%"></i></div>
-          <div class="page p3" data-speed="-0.18"><span class="pn">Capítulo 3</span><h4>Prompts listos</h4><span class="box">Hazme un vídeo sobre…</span><i class="l" style="width:80%"></i><span class="box">Hazme un vídeo sobre…</span><i class="l" style="width:66%"></i></div>
+          <div class="page p3" data-speed="-0.1"><span class="pn">Capítulo 3</span><h4>Prompts listos</h4><span class="box">Hazme un vídeo sobre…</span><i class="l" style="width:80%"></i><span class="box">Hazme un vídeo sobre…</span><i class="l" style="width:66%"></i></div>
           <div class="scribble"><span class="hand pink">sin tecnicismos</span></div>
         </div>
         <div>
@@ -549,7 +549,7 @@ document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classLis
 // parallax: cada capa se mueve a su velocidad según el scroll
 // en el móvil, solo el fondo y el móvil de los reels tienen parallax (así nada se monta encima)
 const small = matchMedia("(max-width:760px)").matches;
-const layers = calm ? [] : [...document.querySelectorAll("[data-speed]")].filter(el => !small || !el.closest(".letter")).map(el => ({el, s: +el.dataset.speed, fixed: !!el.closest(".blobs")}));
+const layers = calm ? [] : [...document.querySelectorAll("[data-speed]")].filter(el => !small || !el.closest(".letter")).map(el => ({el, s: +el.dataset.speed, fixed: !!el.closest(".blobs"), max: el.closest(".deco") ? 260 : el.closest(".stage") ? 70 : 40}));
 // lo que ya se ve al cargar empieza en su sitio; lo de más abajo, cuando llega al centro de la pantalla
 layers.forEach(L => { if (L.fixed) return; const r = L.el.parentElement.getBoundingClientRect(), c = r.top + r.height / 2 + scrollY;
   L.base = c < innerHeight ? c - scrollY - innerHeight / 2 : 0; });
@@ -561,7 +561,8 @@ function parallax(){
     if (L.fixed){ L.el.style.transform = `translate3d(0,${(y * L.s).toFixed(1)}px,0)`; continue; }
     const r = L.el.parentElement.getBoundingClientRect();
     if (r.bottom < -200 || r.top > vh + 200) continue;
-    const off = (r.top + r.height / 2 - vh / 2 - L.base) * L.s * (small ? .6 : 1);
+    let off = (r.top + r.height / 2 - vh / 2 - L.base) * L.s * (small ? .6 : 1);
+    off = Math.max(-L.max, Math.min(L.max, off)); // tope: nada se sale de su sección
     L.el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
   }
 }
