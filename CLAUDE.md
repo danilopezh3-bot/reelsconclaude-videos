@@ -44,6 +44,7 @@ Carpeta `remotion/` (Remotion 4, React 18). Instalar con `cd remotion && npm ins
 - Voz: **Marto | Español (México) Conversacional** (`ojGau167OE7nUATM1xDa`), modelo eleven_v4. Flujo de ElevenLabs "Reel proceso Reels con Claude". Tiempos de palabra con Scribe.
 - `proceso/` + `remotion/src/Proceso.tsx`: reel 1 ("Así hago reels que ya suman más de tres millones…"), fondo oscuro, Bricolage.
 - `proceso2/` + `remotion/src/Proceso2.tsx`: reel 2 ("¿No sabes editar vídeos? Yo tampoco…", cierre "¿Quieres hacer los tuyos? Te enseño paso a paso. Link en mi bio."). Montserrat, fondo claro. Instrucciones del usuario: textos que salen de una máscara, movimientos encadenados, cámara que sigue lo importante, una forma que se transforma de escena en escena, entradas sincronizadas con la voz.
+- `proceso3/` + `remotion/src/Proceso3.tsx`: reel de instalación para compradores (5 pasos según la guía PDF: ZIP → Claude Desktop pestaña Code → «configúrame» → clave de ElevenLabs → «Hazme un vídeo sobre…»; cierre «¿Tienes alguna duda? Escríbeme» + @danilopezh3, sin «link en mi bio»). Salida `proceso3/salida/reel-instalacion.mp4`. Guía PDF corregida (Telegram @danilopezh3) en `guia-pdf/`.
 - Pasos: `python3 proceso2/preparar.py` (voz.wav, sfx.wav, src/proceso2.json) → `npx remotion render src/index.ts Proceso2 out/overlay2.mp4 …` → mezcla con ffmpeg (voz comprimida + sfx al 55 %, loudnorm −14) → `proceso2/salida/reel-proceso-2.mp4`.
 
 ## Web
