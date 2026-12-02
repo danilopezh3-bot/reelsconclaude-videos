@@ -298,6 +298,9 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
 @media (min-width:1500px){html{font-size:18px}.wrap{max-width:1320px}}
 @media (min-width:1800px){html{font-size:20px}.wrap{max-width:1480px}}
 @media (min-width:2300px){html{font-size:23px}.wrap{max-width:1700px}}
+.mail-note{display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;border-radius:14px;font-size:.92rem;color:var(--ink-2);line-height:1.35}
+.mail-note svg{width:20px;height:20px;flex:none;color:var(--yellow)}
+.mail-note b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -338,6 +341,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
         <p class="lead rv" style="--d:.08s">Una guía en PDF que te explica paso a paso cómo hacerlo con <b>Claude</b> en tu computadora. La IA hace el reel entero: guion, voz, animación, sonido y portada. <b>Tú solo apruebas el guion.</b></p>
         <div class="buy rv" style="--d:.16s">
           <div class="price"><b>6,99 USD</b><span>pago único</span></div>
+          <p class="mail-note glass"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Al pagar, <b>escribe bien tu correo</b>: ahí te llega la guía.</span></p>
           <a class="btn" id="hero-buy" href="https://buy.stripe.com/eVqcMZ3gyd3PfYT6Wp2ZO01" target="_blank" rel="noopener">Consigue el PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <p class="note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 1.5L3.5 11h5.5l-1 7.5 8-9.5h-5.5z" fill="currentColor"/></svg>Te llega al momento, después del pago.</p>
         </div>
@@ -471,6 +475,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var
         </div>
         <div class="buy">
           <div class="price"><b>6,99 USD</b><span>pago único</span></div>
+          <p class="mail-note glass"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Al pagar, <b>escribe bien tu correo</b>: ahí te llega la guía.</span></p>
           <a class="btn" id="buy" href="https://buy.stripe.com/eVqcMZ3gyd3PfYT6Wp2ZO01" target="_blank" rel="noopener">Consigue el PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <p class="note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 1.5L3.5 11h5.5l-1 7.5 8-9.5h-5.5z" fill="currentColor"/></svg>Te llega al momento, después del pago.</p>
           <span class="hand">pago único, sin suscripción</span>
