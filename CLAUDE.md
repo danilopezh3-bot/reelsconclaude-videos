@@ -3,7 +3,7 @@
 Contexto para continuar el trabajo en una sesión nueva. Responde siempre en **español**, corto y claro: el usuario no programa.
 
 ## Quién y qué
-- Creador de reels animados sin cara (cuenta de Instagram **@stickman_report**). Vende una skill de Claude que hace reels explicativos animados.
+- Creador de reels animados sin cara (cuenta de Instagram **@telocuento_con_ia**, antes @stickman_report). Vende una skill de Claude que hace reels explicativos animados.
 - Producto: **"Reels con Claude"**, USD **19.00** pago único. Incluye la skill, ayuda para empezar con Claude Code y una asesoría privada 1 a 1.
 - Web: **https://reelsconclaude.com** → repo `danilopezh3-bot/reelsconclaude` (rama `main`, Cloudflare Pages publica solo cada push en 1–2 min). El repo es **privado** desde nov. 2026, pero lo que Cloudflare publica en la web lo ve cualquiera: nada privado en sus archivos (ni la descarga de Drive). Los vídeos de trabajo van en este repo (`reelsconclaude-videos`).
 - Pago: Stripe Payment Link `https://buy.stripe.com/fZueV718q2pbeUP2G92ZO00` (modo real). La descarga para compradores (Google Drive) va en la página de confirmación de Stripe, **nunca en la web**.
