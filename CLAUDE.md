@@ -68,6 +68,7 @@ Carpeta `remotion/` (Remotion 4, React 18). Instalar con `cd remotion && npm ins
 - Nada de rayas o tachones decorativos encima de los textos: pidió quitar la raya amarilla que tachaba "EDITAR VÍDEOS?".
 - Con fondo claro: el amarillo no se lee como texto; usar tinta #12141B y azul #2A44F5 para destacar. Los subtítulos blancos con borde se ven huecos: mejor texto oscuro y la palabra activa en un recuadro azul con letra blanca.
 - Montserrat es más ancha que Bricolage: bajar los tamaños un 15–20 % y comprobar que nada se sale de los 1080 px.
+- Nada de giros 3D (`perspective`/`rotateY`) en Remotion: al renderizar con varios hilos el elemento parpadea (un fotograma sí y otro no). Usar escala/rotación plana.
 - Antes de renderizar todo, sacar fotogramas sueltos (`npx remotion still … --frame=N --scale=0.25`) y juntarlos en una tira con ffmpeg `hstack` para revisar de un vistazo.
 
 **Flujo de trabajo:**
