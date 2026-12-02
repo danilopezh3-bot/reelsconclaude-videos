@@ -1,0 +1,14 @@
+{
+  "name": "Reels in one touch",
+  "short_name": "Reels in one touch",
+  "description": "Haz reels animados con una sola frase.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07081A",
+  "theme_color": "#07081A",
+  "icons": [
+    { "src": "/icon-192-v2.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
